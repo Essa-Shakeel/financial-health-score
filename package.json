@@ -1,0 +1,14 @@
+{
+  "name": "financial-health-score",
+  "version": "1.0.0",
+  "description": "A 0-100 score across spending, saving, borrowing and planning, with your top 3 next steps.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/financial-health-score/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}

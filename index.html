@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" style="--accent:#a16207">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Financial Health Score · Free Open-Source Calculator</title>
+<meta name="description" content="A 0-100 score across spending, saving, borrowing and planning, with your top 3 next steps.">
+<meta property="og:title" content="Financial Health Score">
+<meta property="og:description" content="A 0-100 score across spending, saving, borrowing and planning, with your top 3 next steps.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/financial-health-score/">
+<meta property="og:image" content="https://essa-shakeel.github.io/financial-health-score/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/financial-health-score/assets/og.png">
+<meta name="theme-color" content="#a16207">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a16207'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#97 · Everyday Money</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/financial-health-score">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Financial Health Score</h1>
+    <p class="lead">A 0-100 score across spending, saving, borrowing and planning, with your top 3 next steps.</p>
+  </section>
+
+  <div class="grid">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Cash flow</h2>
+      <p class="muted">Monthly figures after tax. A blank counts as zero.</p>
+      <div class="row">
+        <label class="field"><span>Take-home pay</span><input type="number" name="takeHome" value="4820" min="0" step="any"></label>
+        <label class="field"><span>Spending</span><input type="number" name="spending" value="2260.75" min="0" step="any"><small>Rent, food, bills, transport. Not debt payments.</small></label>
+        <label class="field"><span>Debt payments</span><input type="number" name="debtPayments" value="385" min="0" step="any"><small>Loans, lines of credit, card minimums.</small></label>
+        <label class="field"><span>Share of take-home saved (%)</span><input type="number" name="savingsRate" value="9" min="0" step="any"></label>
+      </div>
+      <h2>Safety net</h2>
+      <div class="row">
+        <label class="field"><span>Emergency fund (months)</span><input type="number" name="emergencyMonths" value="4.5" min="0" step="any"><small>Cash you could live on, in months of spending.</small></label>
+      </div>
+      <label class="check"><input type="checkbox" name="cardCarried"><span>I carry a credit card balance from month to month</span></label>
+      <h2>Planning</h2>
+      <div class="row">
+        <label class="field"><span>Your age</span><input type="number" name="age" value="38" min="0" step="1"></label>
+        <label class="field"><span>Gross salary (yearly)</span><input type="number" name="salary" value="72000" min="0" step="any"></label>
+        <label class="field"><span>Retirement savings</span><input type="number" name="retirementBalance" value="96000" min="0" step="any"><small>RRSP, TFSA and workplace pension together.</small></label>
+      </div>
+      <label class="check"><input type="checkbox" name="insured" checked><span>I have life or disability insurance</span></label>
+      <label class="check"><input type="checkbox" name="willMade"><span>I have a will</span></label>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <div class="chart short"><canvas id="chart" role="img" aria-label="Gauge showing the health score out of 100"></canvas></div>
+      <h3>Next three steps</h3>
+      <div id="actions"></div>
+      <h3>Score breakdown</h3>
+      <div id="table"></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>The score is 100 points in four pillars of 25 each: Spending, Saving, Borrowing and Planning. Each pillar is a set of tests with fixed point values. The points add up to the total.</p>
+    <p><strong>Spending</strong> compares spending with take-home pay. At 50% or less you get all 25 points, with fewer at 60%, 70% and 80%. <strong>Borrowing</strong> compares debt payments with take-home pay: 10% or less earns 15 points, 20% earns 10 and 35% earns 5. A credit card balance carried from month to month scores 0 of its 10 points.</p>
+    <p><strong>Saving</strong> pays 15 points for a savings rate of 15% or more (10 for 10%, 5 for 5%). An emergency fund of 6 months earns 10 points, 3 months earns 6 and 1 month earns 3.</p>
+    <p><strong>Planning</strong> gives 15 points for retirement savings at the target for your age: 1x salary by 30, 3x by 40, 6x by 50 and 8x by 60. Below target the points are pro rata, so <code>15 x (savings / salary) / target</code>, capped at 15. Under 30 there is no target yet. Life insurance and a will earn 5 points each.</p>
+    <p>The three next steps are the tests with the most points still missing. Limits: the score only knows the numbers you enter, the age targets are rules of thumb, and it does not model your pension, home equity or income risk. Figures are editable; verify them for the current year.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/financial-health-score">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

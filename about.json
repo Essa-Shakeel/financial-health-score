@@ -1,0 +1,11 @@
+{
+  "features": [
+    "Scores spending, saving, borrowing and planning on a 0 to 100 scale, 25 points each",
+    "Tests spending and debt payments as a share of take-home pay",
+    "Checks the emergency fund in months and the savings rate in percent",
+    "Compares retirement savings with a salary multiple target for your age",
+    "Lists the three changes that add the most points, with a score gauge and a full breakdown"
+  ],
+  "how": "Spending and debt payments are divided by take-home pay. Each test awards fixed points at set thresholds. Retirement points are `15 x (savings / salary) / target`, capped at 15, with targets of 1x, 3x, 6x and 8x salary at ages 30, 40, 50 and 60. The total is the sum of all eight tests.",
+  "topics": ["financial-health", "personal-finance", "budgeting"]
+}
